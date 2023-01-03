@@ -1,0 +1,2 @@
+# First Steps in SQL
+Creating a Database, Create a database or schema named Sales use CREATE DATABASE [IF NOT EXISTS] Database_name; Create database creates the database. "IF NOT EXISTS" Checks to see if a database is already named the same. if it does exist it will not run. Brackets are optional code but recommend using to avoid mistakes. 
