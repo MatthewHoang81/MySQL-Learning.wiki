@@ -49,6 +49,20 @@ AUTO_INCREMENT
 frees you from having to insert all purchase numbers manually through the INSERT command at a latter stage
 - assigns 1 to the first record of the table and automatically increments by 1 for every subsequent row.
 
+Whenever you would like to refer to an SQL object in your queries, you must specify the database to which it is applied.
+SQL Objects SQL table, views, stored procedures, function.
+
+you can set a default database USE sales;
+or use a dot operator. SELECT * FROM sales.customers;
+
+Remember the ; servers a statement terminator. 
+
+# MySQL Constraints
+## Primary Key constraints
+constraints are specific rules, or limits, that we define in our tables.
+for the AUTO_INCREMENT constraint it needs to be a primary key, unique key, or index. Under Schemas in the bottom left hand corner we can look up the Sales table and look at the meta data under info columns indexes
+
+## Foreign Key constraint
 
 
 
