@@ -62,12 +62,20 @@ Remember the ; servers a statement terminator.
 constraints are specific rules, or limits, that we define in our tables.
 for the AUTO_INCREMENT constraint it needs to be a primary key, unique key, or index. Under Schemas in the bottom left hand corner we can look up the Sales table and look at the meta data under info columns indexes
 
-## Foreign Key constraint
+## Unique Key constraint
 
+UNIQUE constraint will only display unique values for each row. If you attempt to insert an already existing, duplicate value in the unique column, SQL will display an error.
+Unique keys in MySQL have the same role as indexes, the reverse isn't true!
+Index of a table is an organizational unit that helps retrieve data more easily
 
+## Default Constraint
 
+DEFAULT constraints help us assign a particular default value to every row of a column. 
+A value different from the default can be stored in a field where the default constraint has been applied, only if specifically indicated.
 
+## NOT NULL Constraint
 
-
-
-
+Primary key can not have null values. All values must be unique.
+Unique key can have Null values. All values must be unique.
+We cant use alter column instead use modify column.
+DO NOT confuse null value with the value of 0 or with a "none" response. Null value as a missing value.
