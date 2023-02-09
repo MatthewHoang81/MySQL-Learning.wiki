@@ -37,6 +37,65 @@ WHERE first_name = 'Denis' AND gender = 'M';
 
 ## OR
 
+Or conditions are set on the same column pulls multiple variables from the same function.
+Example
+SELECT *
+FROM employees
+WHERE first_name = 'Denis' Or first_name = 'Elvis';
 
+## Operator Precedence
+Logical operator precedence - an SQL rule stating that in execution of the query, the operator AND is applied first, while the operator OR is applied second. regardless of the order in which you use these operators, SQL will always start by reading the conditions around the AND operator.
+Example
+SELECT *
+FROM employees
+WHERE first_name = 'Denis' AND gender = 'M' Or gender = 'F';
+This pulls all people named Denis and has gender M as well as pulls all female people regardless of name.
+To circumvent this we add parenthesis to the operation.
+Example
+SELECT *
+FROM employees
+WHERE first_name = 'Denis' AND (gender = 'M' Or gender = 'F');
 
+## IN - Not IN
+Example
+SELECT *
+FROM employees
+WHERE first_name IN ('Cathie', 'Mark', 'Nathan');
+
+IN operator allows SQL to return the names written in parentheses, if they exist in our table.
+
+Not IN finds the conditions where the variables in the parentheses do not apply. 
+
+## Like - Not Like
+Pattern matching use the Like operator. Use % to indicate the pattern
+Example
+SELECT *
+FROM employees
+WHERE first_name Like ('Mar%');
+% is a substitute for a sequence of characters.
+_ is used to substitute for a single character
+Example
+SELECT *
+FROM employees
+WHERE first_name Like ('Mar_');
+This pulls only 4 symbol characters.
+Not Like does the opposite.
+MYSQL is case insensitive. '%MAR' = '%Mar' = '%mar'
+
+## Wildcard Characters
+
+% a substitute for a sequence of characters
+like ('mar%')    mark, martin,margaret
+_ match a single character
+like ('mar_')    mark, marv, marl
+* will deliver a list of all columns in a table it can be used to count all rows of a table
+Select * from employees
+
+## Between... AND...
+Example
+SELECT *
+FROM employees
+WHERE hire_date BETWEEN '1990-01-01' AND '2000-01-01';
+
+Both values will be included in retrieving the records.
 
