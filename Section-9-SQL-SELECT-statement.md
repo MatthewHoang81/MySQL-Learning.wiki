@@ -99,3 +99,76 @@ WHERE hire_date BETWEEN '1990-01-01' AND '2000-01-01';
 
 Both values will be included in retrieving the records.
 
+## IS NOT NULL, IS NULL
+IS NOT NULL used to extract values that are not null
+Example
+SELECT *
+FROM employees
+WHERE hire_date IS NOT NULL;
+
+## Other Comparison Operators
+=(equal to), >(greater than), >=(greater than or equal to), <(Less than), <=(less than or equal to), <> !=(not equal)
+
+## SELECT DISTINCT
+selects all distinct, different data values
+Example
+SELECT DISTINCT *
+FROM employees;
+## Introduction to aggregate functions
+they are applied on multiple rows of a single column of a table and return an output of a single value.
+COUNT()
+counts the number of non-null records in a field
+SUM()
+sums all the non-null values in a column
+MIN()
+returns the minimum value from the entire list
+MAX()
+returns the maximum value from the entire list
+AVG()
+calculates the average of all non-null values belonging to a certain column of a table
+Example
+SELECT COUNT(column_name)
+FROM table_name;
+## ORDER BY
+Example
+SELECT COUNT(column_name)
+FROM table_name;
+ORDER BY first_name;
+ASC abbreviated for ascending
+DESC abbreviated for descending
+can order by multiple columns does first column, if multiple, then order by second.
+## GROUP BY
+when working in SQL, results can be grouped according to a specific field or fields
+GROUP BY must be placed immediately after the WHERE conditions, if any, and just before the ORDER BY clause
+GROUP BY is one of the most powerful and useful tools in SQL
+in most cases, when you need an aggregate function, you must add a group by clause in your query, too
+Example
+SELECT
+column_name, COUNT(column_name)
+FROM table_name
+GROUP BY column_name;
+Remember the flow of a statement
+SELECT
+FROM
+WHERE
+GROUP BY
+ORDER BY
+## Using Aliases (AS)
+used to rename a selection from your query
+Example
+SELECT
+column_name, COUNT(column_name) AS column_name_count
+FROM table_name
+GROUP BY column_name;
+## Having
+HAVING is like WHERE but applied to the GROUP BY block
+after HAVING, you can have a condition with an aggregate function, while WHERE cannot use aggregate functions within its conditions
+SELECT
+column_name, COUNT(column_name) AS column_name_count
+FROM table_name
+GROUP BY column_name
+HAVING COUNT(column_name) > 250
+ORDER BY column_name;
+
+
+
