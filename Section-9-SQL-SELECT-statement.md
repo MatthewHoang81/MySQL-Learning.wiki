@@ -169,6 +169,21 @@ FROM table_name
 GROUP BY column_name
 HAVING COUNT(column_name) > 250
 ORDER BY column_name;
-
-
+## Where Vs Having
+Where allows us to set conditions that refer to subsets of individual rows. conditions are applied before reorganizing the output into groups.
+Task. "Extract a list of all names that are encountered less than 200 times. let the data refer to people hired after the 1st of January 1999."
+SELECT
+first_name, count(first_name) as names_count
+from employees
+where hire_date > '1999-01-01'
+group by first_name
+having count(first_name) < 200
+order by first_name DESC;
+## LIMIT
+MYSQL workbench has a default limit of 1000. Can turn off in EDIT > Preferences > SQL Editor > SQL Execution > Limit rows and limit rows count
+No limits takes a lot of compute time and resources. limits help reduce that time and resources.
+SELECT *
+FROM salaries
+ORder by salary DESC
+LIMIT 10;
 
