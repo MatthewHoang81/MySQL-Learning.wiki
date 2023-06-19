@@ -47,3 +47,38 @@ ROLLBACK; 'Can rollback to previous commit and restore to child tables.'
 AN UNSAFE DELETE CONDITION
 IF NO WHERE clause deletes entire data set.
 
+## Aggregate Functions
+COUNT()
+aggregate functions they gather data from many rows of a table, then aggregate it into a single value.
+Input                           Output
+the information contained ->    the single value they provide
+in multiple rows
+Most common functions COUNT() SUM() MIN() MAX() AVG()
+why do these functions exist?
+they are a response to the information requirements of a company's different organizational levels
+Top management executives are typically interested in summarized figures and rarely in detailed data.
+COUNT() is applicable to numeric and non numeric data.
+COUNT(DISTINCT value) counts distinct values only
+Aggregate functions typically* ignore null values throughout the field to which they are applied 
+*only if you have indicated a specific column name within the parentheses
+Alternatively:
+COUNT(*)
+returns the number of all rows of the table, null values included
+the parentheses and the argument must be attached the the name of the aggregate function
+-you shouldn't leave white space before opening the parentheses
+SUM() MIN() MAX() and AVG() work only with numeric data. 
+SUM() adds numeric data together
+MAX() returns the maximum value of a column
+MIN() returns the minimum value of a column
+What is the highest salary we offer?
+select MAX(salary)
+FROM salaries;
+AVG()
+extracts the average value of all non null values in a field
+aggragate functions can be applied to any group of data values within a certain column frequently used together with a group by clause
+ROUND()
+numeric or math function you can use usually applied to the single values that aggregate functions return
+ROUND(value, decimal_places)
+ROUND(AVG(salary),2)
+
+
