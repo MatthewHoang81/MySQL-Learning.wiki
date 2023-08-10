@@ -81,4 +81,10 @@ numeric or math function you can use usually applied to the single values that a
 ROUND(value, decimal_places)
 ROUND(AVG(salary),2)
 
+## IF NULL() and COALESCE()
+IF NULL() and COALESCE() are among the advanced SQL functions in the
+toolkit of SQL professionals. They are used when null values are
+dispersed in your data table and you would like to substitute the
+null values with another value.
+
 
