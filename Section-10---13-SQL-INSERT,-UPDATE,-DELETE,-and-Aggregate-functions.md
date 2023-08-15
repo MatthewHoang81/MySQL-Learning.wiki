@@ -87,4 +87,24 @@ toolkit of SQL professionals. They are used when null values are
 dispersed in your data table and you would like to substitute the
 null values with another value.
 
+IFNULL(expression1, expression2)
+returns the first of the two indicated values if the data value found in the table is not null, and returns the second value if there is a null value.
+
+SELECT dept_no,
+IFNULL(dept_name, 'Department name not provided') as dept_name
+ FROM departments_dup;
+
+COALESCE(expression_1, expression_2,...., expression _N)
+allows you to insert N arguments in the parentheses
+Think of Coalesce() as IFNULL() with more than two parameters
+COALESCE() will always return a single value of the onese we have within parentheses, and this value will be the first non-null value of this list, reading the values left to right.
+
+IFNULL() and COALESCE() do not make any changes to the data set. They merely create an output where certain data values appear in place of NULL values.
+
+COALESCE() can help you visualize a prototype of the table's final version.
+
+SELECT dept_no,
+dept_name,
+COALESCE('department manager name') as fake_col
+FROM departments_dup;
 
